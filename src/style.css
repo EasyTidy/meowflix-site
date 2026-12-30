@@ -405,3 +405,75 @@ html:lang(en) .flow span{text-align:center}
   .crumb>svg,.crumb a{display:none}
   .article-tools{gap:6px}
 }
+
+/* Wide screens */
+@media(min-width:1441px){
+  :root{--desktop-size:min(10px + .42vw,22px);--nav-size:min(var(--desktop-size),20px);--bar:calc(var(--nav-size)*4.75)}
+  .landing{--frame:min(60vw + 380px,35vw + 860px,2160px);font-size:var(--desktop-size)}
+  .landing .wrap{width:var(--frame)}
+  .bar{font-size:var(--nav-size)}
+  .bar .logo{font-size:1.5em}
+  .bar .logo img{width:1.5em}
+  nav{gap:2.8em}
+  nav a{font-size:.94em}
+  .tools{gap:1.5em}
+  .gh{font-size:1.2em}
+  .tools .languages{font-size:.82em}
+  .tools .languages a{font-size:inherit;min-width:2.3em}
+  .btn{font-size:1em;padding-inline:1.6em;min-height:3.375em}
+  .compact{font-size:.875em;padding-inline:1.3em;min-height:2.7em}
+
+  /* Scale the hero with the content, but leave room below it on shorter screens. */
+  .stage{min-height:clamp(740px,var(--frame)*.6,min(85svh,1120px))}
+  /* Anchor the poster columns to the center as the outer margins grow. */
+  .wall{--w:min(13.5vw,8vw + 112px,360px);left:calc(50% + var(--w)*2.25)}
+  .backdrop:after{background:
+    linear-gradient(0deg,var(--bg),#090b11de 7%,transparent 32%,transparent 70%,#090b118a),
+    radial-gradient(ellipse 32% 60% at 20% 48%,#622e263d,transparent),
+    linear-gradient(95deg,#090b12,#0a0d15 34%,#0a0d15f2 42%,#090b115c 56%,transparent 68%),
+    linear-gradient(270deg,#090b11cc,transparent 21%)}
+  .version{font-size:.82em;line-height:2.45;padding-inline:1em .8em}
+  .version span{font-size:.92em}
+  .hero h1{font-size:calc(var(--frame)*.089);margin-block:.14em .09em}
+  .tagline{font-size:calc(var(--frame)*.03)}
+  .hero p{font-size:calc(var(--frame)*.0145);margin-block:1em 1.7em}
+  .actions{gap:1em}
+  .platforms{font-size:.875em;gap:1.65em;margin-top:1.7em}
+  .platforms svg{width:1.2em}
+  .demo{font-size:.9em;padding:.55em 1.25em .55em .6em;gap:.85em}
+  .demo span{width:2.4em;height:2.4em}
+  .demo svg{width:1.1em}
+
+  .block{padding-block:4em}
+  #features{padding-top:1.6em}
+  .heading{margin-bottom:2.5em}
+  .heading span{font-size:.75em}
+  .heading h2{font-size:2.75em}
+  .cards{gap:1.35em}
+  .duo{gap:1.5em}
+  .panel{border-radius:1.4em}
+  .feature{padding:8.5%}
+  .path,.support .panel{padding:2.5em}
+  .feature>svg,.path h3 svg{top:2.2em;right:2em;width:1.3em;font-size:var(--desktop-size)}
+  .panel p,.steps p,.switcher button,.players dl,.link{font-size:.94em}
+  .panel h3,.steps h3{font-size:1.375em;margin-bottom:.6em}
+  .path h3,.support h3{font-size:1.56em}
+  .ico{font-size:1.3em;width:2.5em;height:2.5em;margin-bottom:1.2em}
+  .flow{margin-top:2em;padding-top:2em}
+  .flow span,.slide-info,footer .wrap{font-size:.875em}
+  .flow span svg{font-size:1.7em}
+  .slideshow{max-width:clamp(1280px,136svh,1830px);margin-inline:auto}
+  .slides{max-width:81%}
+  .round{width:3em;height:3em}
+  .systems .platforms{font-size:1em}
+  .systems .platforms svg{width:1.9em;height:2em}
+  .steps span{font-size:2.125em}
+  .start{padding-bottom:6.25em}
+  footer .logo{font-size:1.4em}
+  footer .logo img{width:1.5em}
+
+  .manual .wrap,.doc-grid{width:min(92%,50vw + 600px,1520px)}
+  .doc-grid{grid-template-columns:1.15fr min(58.5%,860px) 1fr;gap:4.5%;font-size:17px}
+  .doc-grid .sidebar>a,.find,.toc strong,.sidebar strong{font-size:15px}
+  .doc-grid .toc a{font-size:14px}
+}
