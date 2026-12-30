@@ -1,6 +1,6 @@
 # MeowFlix 官网与使用文档
 
-MeowFlix（喵影）的产品介绍网站与使用文档，纯静态构建，面向 Cloudflare Pages 部署。
+MeowFlix（喵影）的产品介绍网站与使用文档，支持部署到 Cloudflare Workers 静态资源或 Cloudflare Pages。
 
 - 中文站：`/`、`/docs/`
 - English：`/en/`、`/en/docs/`
@@ -15,14 +15,14 @@ npm run preview   # http://127.0.0.1:4173/
 npm run verify    # Playwright 自检（桌面/手机多视口、链接、交互）
 ```
 
-## 部署到 Cloudflare Pages
+## 部署到 Cloudflare
 
-- 构建命令：`npm run build`
-- 输出目录：`dist`
-- 框架预设：None
-- 根目录：仓库根（本仓库根就是站点源码）
+两种接法都使用仓库根目录，构建命令为 `npm run build`，产物位于 `dist/`。
 
-或者用 CLI：`npx wrangler login` 后 `npm run deploy`。详见 [DEPLOY.md](DEPLOY.md)。
+- **Workers 静态资源**使用 `npx wrangler deploy`。`wrangler.jsonc` 已指定静态资源目录 `./dist` 和自定义 404 页面。
+- **Pages** 在控制台将框架预设设为 None，输出目录填 `dist`。已有 Pages 直接上传项目也可在登录后运行 `npm run deploy`。
+
+详见 [部署指南](DEPLOY.md)。
 
 ## 目录
 
