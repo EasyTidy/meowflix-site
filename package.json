@@ -1,0 +1,21 @@
+{
+  "name": "meowflix-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "preview": "python3 -m http.server 4173 --directory dist --bind 127.0.0.1",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name meowflix-site",
+    "verify": "node verify.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
+    "highlight.js": "^11.13.0",
+    "lucide-static": "^1.96.0",
+    "markdown-it": "^15.3.0",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
+    "simple-icons": "^13.21.0",
+    "wrangler": "^4.177.0"
+  }
+}
